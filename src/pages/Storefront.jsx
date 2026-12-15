@@ -46,9 +46,9 @@ export default function Storefront() {
           canAdd={canAdd}
           getStock={inventory.getStock}
         />
-        <Story t={t} />
+        <Story t={t} lang={lang} />
       </main>
-      <Footer />
+      <Footer t={t} lang={lang} catalog={catalog} onCart={openCart} />
       {view && (
         <ProductDetails
           key={view.product.id}

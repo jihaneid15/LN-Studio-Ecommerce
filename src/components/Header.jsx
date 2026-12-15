@@ -1,13 +1,15 @@
 ﻿import React, { useState } from 'react';
 import { Globe, Heart, Menu, ShoppingBag, X } from 'lucide-react';
 
+import Wordmark from './Wordmark.jsx';
+
 export default function Header({ t, lang, setLang, count, onCart, onSaved, onAdmin }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const Toggle = open ? X : Menu;
   return (
     <>
-      <div className="announcement" dir="ltr">L&N STUDIO · CONTEMPORARY ESSENTIALS · EGYPT</div>
+      <div id="top" className="announcement" dir="ltr">L&N STUDIO · CONTEMPORARY ESSENTIALS · EGYPT</div>
       <header className="header" onKeyDown={e => {
         if (open && e.key === 'Escape') {
           close();
@@ -25,7 +27,7 @@ export default function Header({ t, lang, setLang, count, onCart, onSaved, onAdm
           <a href="#story">{lang === 'ar' ? 'قصتنا' : 'Our story'}</a>
           <button onClick={onAdmin}>{t.admin}</button>
         </nav>
-        <a className="logo" dir="ltr" href="#" onClick={close}>L<span>&</span>N<span className="logo-sub">STUDIO</span></a>
+        <Wordmark onClick={close} />
         <div className="head-actions" onClick={close}>
           <button aria-label="Change language" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}>
             <Globe size={18} /><span>{lang === 'en' ? 'العربية' : 'English'}</span>
