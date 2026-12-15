@@ -1,0 +1,273 @@
+[
+  {
+    "id": "d1",
+    "gender": "women",
+    "name_en": "Minimal Satin Slip Dress (H&M insp.)",
+    "name_ar": "فستان ساتان سيمبل",
+    "price": 1500,
+    "oldPrice": 2100,
+    "rating": 4.9,
+    "category": "Dresses",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "colors": [
+      "Champagne",
+      "Black"
+    ],
+    "image": "images/Minimal Satin Slip Dress.png",
+    "images": [
+      "images/Minimal Satin Slip Dress.png"
+    ],
+    "tags": [
+      "New",
+      "Offer"
+    ]
+  },
+  {
+    "id": "d2",
+    "gender": "women",
+    "name_en": "Soft Knit Bodycon Dress (H&M insp.)",
+    "name_ar": "فستان سيمبل تريكو",
+    "price": 1950,
+    "rating": 4.6,
+    "category": "Dresses",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "colors": [
+      "Beige"
+    ],
+    "image": "images/Soft Knit Bodycon Dress.png",
+    "images": [
+      "images/Soft Knit Bodycon Dress.png"
+    ],
+    "tags": [
+      "Trending"
+    ]
+  },
+  {
+    "id": "d3",
+    "gender": "women",
+    "name_en": "Flowy Layered Dress",
+    "name_ar": "فستان كلوش لايرز",
+    "price": 1400,
+    "oldPrice": 1750,
+    "category": "Dresses",
+    "rating": 4.8,
+    "tags": [
+      "New"
+    ],
+    "image": "images/yellow_dress_1.webp",
+    "images": [
+      "images/yellow_dress_1.webp"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Yellow",
+      "Baby Blue",
+      "Black",
+      "Blue",
+      "Brown"
+    ],
+    "colorImages": {
+      "Yellow": [
+        "images/yellow_dress_1.webp",
+        "images/yellow_dress_2.webp",
+        "images/yellow_dress_3.webp",
+        "images/yellow_dress_4.webp",
+        "images/yellow_dress_5.webp",
+        "images/yellow_dress_6.webp",
+        "images/yellow_dress_7.webp"
+      ],
+      "Baby Blue": [
+        "images/babyblue_dress_1.webp"
+      ],
+      "Black": [
+        "images/black_dress_1.webp"
+      ],
+      "Blue": [
+        "images/blue_dress_1.webp"
+      ],
+      "Brown": [
+        "images/brown_dress_1.webp"
+      ]
+    }
+  },
+  {
+    "id": "sA",
+    "gender": "women",
+    "name_en": "Oversized Blazer Set (Zara style)",
+    "name_ar": "طقم بليزر اوفر سايز",
+    "price": 2700,
+    "rating": 4.8,
+    "category": "Suits",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "colors": [
+      "Taupe"
+    ],
+    "image": "images/Oversized Blazer Set.png",
+    "images": [
+      "images/Oversized Blazer Set.png"
+    ],
+    "tags": [
+      "Best Seller"
+    ]
+  },
+  {
+    "id": "sB",
+    "gender": "women",
+    "name_en": "Dark Utility Denim Set (Zara denim vibe)",
+    "name_ar": "طقم جينز غامق عملي",
+    "price": 2000,
+    "oldPrice": 2500,
+    "rating": 4.7,
+    "category": "Suits",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "colors": [
+      "Dark Denim"
+    ],
+    "image": "images/Dark Utility Denim Set.png",
+    "images": [
+      "images/Dark Utility Denim Set.png"
+    ],
+    "tags": [
+      "Denim",
+      "Offer"
+    ]
+  },
+  {
+    "id": "bNew1",
+    "gender": "women",
+    "name_en": "Structured Shoulder Bag (Shein insp.)",
+    "name_ar": "شنطة كتف فورمال",
+    "price": 980,
+    "rating": 4.6,
+    "category": "Bags",
+    "sizes": [
+      "One Size"
+    ],
+    "colors": [
+      "Black",
+      "Brown"
+    ],
+    "image": "images/Structured Shoulder Bag.png",
+    "images": [
+      "images/Structured Shoulder Bag.png"
+    ],
+    "tags": [
+      "Hot"
+    ]
+  },
+  {
+    "id": "bNew2",
+    "gender": "women",
+    "name_en": "Soft Everyday Tote (Shein insp.)",
+    "name_ar": "شنطة كتف يومي",
+    "price": 900,
+    "rating": 4.5,
+    "category": "Bags",
+    "sizes": [
+      "One Size"
+    ],
+    "colors": [
+      "Cream",
+      "Chocolate"
+    ],
+    "image": "images/Soft Everyday Tote.png",
+    "images": [
+      "images/Soft Everyday Tote.png"
+    ],
+    "tags": [
+      "New Color"
+    ]
+  },
+  {
+    "id": "c1",
+    "gender": "women",
+    "name_en": "Classic White Tee (Basic)",
+    "name_ar": "تيشيرت أبيض كلاسيك",
+    "price": 650,
+    "rating": 4.5,
+    "category": "Clothing",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "colors": [
+      "White"
+    ],
+    "image": "images/Classic White Tee.png",
+    "images": [
+      "images/Classic White Tee.png"
+    ],
+    "tags": [
+      "Essential"
+    ]
+  },
+  {
+    "id": "c2",
+    "gender": "women",
+    "name_en": "Wide-Leg Pants (Beige, Zara vibe)",
+    "name_ar": "بنطلون واسع بيچ",
+    "price": 1200,
+    "rating": 4.7,
+    "category": "Clothing",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "colors": [
+      "Beige"
+    ],
+    "image": "images/Wide-Leg Pants.png",
+    "images": [
+      "images/Wide-Leg Pants.png"
+    ],
+    "tags": [
+      "Trending"
+    ]
+  }
+]
