@@ -1,32 +1,39 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Heart, Plus } from 'lucide-react';
-import { img, money } from '../utils/productDisplay.js';
+import { money } from '../utils/productDisplay.js';
 import { productSizes } from '../utils/inventory.js';
+import { productColors, productImages } from '../utils/productMedia.js';
+import ProductGallery from './ProductGallery.jsx';
+import ColorSwatches from './ColorSwatches.jsx';
+import useViewportReveal from '../hooks/useViewportReveal.js';
 
 export default function ProductCard({ product, t, lang, onView, onAdd, canAdd, getStock, fav, onFav }) {
+  const cardRef = useViewportReveal();
   const [defaultSize] = productSizes(product);
-  const defaultStock = getStock(product, defaultSize);
-  const canQuickAdd = canAdd(product, defaultSize);
+  const colors = productColors(product);
+  const [color, setColor] = useState(colors[0]);
+  const name = lang === 'ar' ? product.name_ar : product.name_en;
+  const defaultStock = getStock(product, defaultSize, color);
+  const canQuickAdd = canAdd(product, defaultSize, color);
+  const openProduct = () => onView(product, color);
+
   return (
-    <article className="product">
-      <div className="product-image" onClick={() => onView(product)} role="button" tabIndex={0} onKeyDown={e => e.key === 'Enter' && onView(product)}>
-        <img src={img(product.image)} alt={lang === 'ar' ? product.name_ar : product.name_en} loading="lazy" />
+    <article ref={cardRef} className="product">
+      <ProductGallery images={productImages(product, color)} name={name} t={t} rtl={lang === 'ar'} onOpen={openProduct}>
         {product.oldPrice && <span className="sale-tag">SALE · {Math.round((1 - product.price / product.oldPrice) * 100)}% OFF</span>}
-        <button className={'heart ' + (fav ? 'active' : '')} onClick={e => {
-          e.stopPropagation();
-          onFav(product.id);
-        }} aria-label="Toggle favorite">
+        <button className={'heart ' + (fav ? 'active' : '')} onClick={() => onFav(product.id)} aria-label="Toggle favorite">
           <Heart size={19} fill={fav ? 'currentColor' : 'none'} />
         </button>
-      </div>
+      </ProductGallery>
       <div className="product-info">
-        <div className="category">{product.category} · ★ {product.rating || '4.5'}</div>
-        <h3 onClick={() => onView(product)}>{lang === 'ar' ? product.name_ar : product.name_en}</h3>
+        <div className="category">{product.category}{product.rating && ` · ★ ${product.rating}`}</div>
+        <h3 onClick={openProduct}>{name}</h3>
         <div className="price">
           <b>{money(product.price)}</b>
           {product.oldPrice && <del>{money(product.oldPrice)}</del>}
         </div>
-        <button className="add" disabled={!canQuickAdd} onClick={() => onAdd(product, defaultSize, product.colors?.[0] || 'Default')}>
+        <ColorSwatches colors={colors} color={color} onChange={setColor} t={t} />
+        <button className="add" disabled={!canQuickAdd} onClick={() => onAdd(product, defaultSize, color)}>
           {defaultStock === 0 ? `${defaultSize} · ${t.outOfStock}` : t.add}{' '}
           <Plus size={16} />
         </button>

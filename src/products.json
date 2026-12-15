@@ -269,5 +269,27 @@
     "tags": [
       "Trending"
     ]
+  },
+  {
+    "id": "ivory-double-breasted-suit",
+    "gender": "women",
+    "name_en": "Ivory Double-Breasted Suit",
+    "name_ar": "بدلة عاجية مزدوجة الصدر",
+    "description_en": "An elegant double-breasted blazer paired with tailored wide-leg trousers, designed for timeless sophistication and effortless style.",
+    "description_ar": "بليزر أنيق مزدوج الصدر مع بنطال واسع الساق بقصّة متقنة، لإطلالة راقية خالدة وأناقة بلا تكلّف.",
+    "price": 2850,
+    "category": "Suits",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["Ivory", "Baby Blue", "Burgundy"],
+    "image": "images/ivory-suit-front.png",
+    "colorImages": {
+      "Ivory": [
+        "images/ivory-suit-front.png",
+        "images/ivory-suit-back.png",
+        "images/ivory-suit-detail.png"
+      ],
+      "Baby Blue": ["images/babyblue-suit-front.png"],
+      "Burgundy": ["images/burgundy-suit-front.png"]
+    }
   }
 ]

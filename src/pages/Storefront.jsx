@@ -41,7 +41,7 @@ export default function Storefront() {
           t={t}
           lang={lang}
           catalog={catalog}
-          openProduct={setView}
+          openProduct={(product, color) => setView({ product, color })}
           add={add}
           canAdd={canAdd}
           getStock={inventory.getStock}
@@ -51,8 +51,9 @@ export default function Storefront() {
       <Footer />
       {view && (
         <ProductDetails
-          key={view.id}
-          view={view}
+          key={view.product.id}
+          view={view.product}
+          initialColor={view.color}
           lang={lang}
           t={t}
           add={add}

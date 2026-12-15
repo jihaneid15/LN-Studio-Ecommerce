@@ -1,11 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { productSizes } from '../utils/inventory.js';
+import { productColors } from '../utils/productMedia.js';
 import StockStatus from './StockStatus.jsx';
 
 export default function InventoryManager({ inventory, t, lang }) {
   const { products, getStock, updateStock } = inventory;
   const [productId, setProductId] = useState(products[0]?.id);
   const [selectedSize, setSelectedSize] = useState('');
+  const [selectedColor, setSelectedColor] = useState('');
   const [amount, setAmount] = useState('');
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
@@ -14,7 +16,9 @@ export default function InventoryManager({ inventory, t, lang }) {
   if (!product) return null;
 
   const sizes = productSizes(product);
+  const colors = productColors(product);
   const size = selectedSize || sizes[0];
+  const color = selectedColor || colors[0];
 
   function changeSelection(setSelection, value) {
     setSelection(value);
@@ -29,7 +33,7 @@ export default function InventoryManager({ inventory, t, lang }) {
     saveLock.current = true;
     setSaving(true);
     try {
-      const error = await updateStock(product, size, Number(amount), restock);
+      const error = await updateStock(product, size, color, Number(amount), restock);
       setMessage(t[error || 'stockSaved']);
       if (!error) setAmount('');
     } finally {
@@ -46,6 +50,7 @@ export default function InventoryManager({ inventory, t, lang }) {
           {t.inventoryProduct}
           <select disabled={saving} value={productId} onChange={event => {
             setSelectedSize('');
+            setSelectedColor('');
             changeSelection(setProductId, event.target.value);
           }}>
             {products.map(item => (
@@ -54,12 +59,18 @@ export default function InventoryManager({ inventory, t, lang }) {
           </select>
         </label>
         <label>
-          {t.size}
-          <select disabled={saving} value={size} onChange={event => changeSelection(setSelectedSize, event.target.value)}>
-            {sizes.map(value => <option key={value} value={value}>{value} ({getStock(product, value)})</option>)}
+          {t.color}
+          <select disabled={saving} value={color} onChange={event => changeSelection(setSelectedColor, event.target.value)}>
+            {colors.map(value => <option key={value} value={value}>{value}</option>)}
           </select>
         </label>
-        <StockStatus quantity={getStock(product, size)} t={t} />
+        <label>
+          {t.size}
+          <select disabled={saving} value={size} onChange={event => changeSelection(setSelectedSize, event.target.value)}>
+            {sizes.map(value => <option key={value} value={value}>{value} ({getStock(product, value, color)})</option>)}
+          </select>
+        </label>
+        <StockStatus quantity={getStock(product, size, color)} t={t} />
         <label>
           {t.quantity}
           <input disabled={saving} type="number" min="0" step="1" required value={amount} onChange={event => setAmount(event.target.value)} />

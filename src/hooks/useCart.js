@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { bagQuantity, cartFitsStock, confirmOrder, stockFor } from '../utils/inventory.js';
+import { productImages } from '../utils/productMedia.js';
 
 export default function useCart(lang, t, onOpenCart, inventory) {
   const { state, commit, products } = inventory;
@@ -13,14 +14,16 @@ export default function useCart(lang, t, onOpenCart, inventory) {
   const subtotal = cart.reduce((total, item) => total + item.price * item.qty, 0);
   const shipping = subtotal >= 2000 || !subtotal ? 0 : 80;
 
-  const canAdd = (product, size) => bagQuantity(cart, product.id, size) < stockFor(stock, product, size);
-  const getCartStock = item => stockFor(stock, products.find(product => product.id === item.id), item.size);
+  const canAdd = (product, size, color) => (
+    bagQuantity(cart, product.id, size, color) < stockFor(stock, product, size, color)
+  );
+  const getCartStock = item => stockFor(stock, products.find(product => product.id === item.id), item.size, item.color);
   const hasStockConflict = !cartFitsStock(cart, stock, products);
 
   const add = async (product, size, color) => {
     const key = product.id + '|' + size + '|' + color;
     const error = await commit(current => {
-      if (bagQuantity(current.cart, product.id, size) >= stockFor(current.stock, product, size)) {
+      if (bagQuantity(current.cart, product.id, size, color) >= stockFor(current.stock, product, size, color)) {
         return { error: 'stockLimit' };
       }
       const item = {
@@ -28,7 +31,7 @@ export default function useCart(lang, t, onOpenCart, inventory) {
         id: product.id,
         name_en: product.name_en,
         name_ar: product.name_ar,
-        image: product.image,
+        image: productImages(product, color)[0],
         price: product.price,
         size,
         color,
@@ -49,7 +52,8 @@ export default function useCart(lang, t, onOpenCart, inventory) {
       const item = current.cart.find(line => line.key === key);
       if (!item) return { error: 'cartChanged' };
       const product = products.find(product => product.id === item.id);
-      if (delta > 0 && bagQuantity(current.cart, item.id, item.size) + delta > stockFor(current.stock, product, item.size)) {
+      if (delta > 0 && bagQuantity(current.cart, item.id, item.size, item.color) + delta
+          > stockFor(current.stock, product, item.size, item.color)) {
         return { error: 'stockLimit' };
       }
       const nextCart = current.cart

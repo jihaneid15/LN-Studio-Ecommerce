@@ -1,3 +1,5 @@
+import { productColors } from './productMedia.js';
+
 export const DEFAULT_STOCK = 10;
 export const LOW_STOCK_THRESHOLD = 3;
 
@@ -5,18 +7,23 @@ export function productSizes(product) {
   return product.sizes?.length ? product.sizes : ['One Size'];
 }
 
-export function variantKey(productId, size) {
-  return JSON.stringify([productId, size]);
+export function variantKey(productId, size, color) {
+  return JSON.stringify(color === undefined ? [productId, size] : [productId, size, color]);
 }
 
-export function stockFor(stock, product, size) {
+export function stockFor(stock, product, size, color) {
   if (!product || !productSizes(product).includes(size)) return 0;
-  return stock[variantKey(product.id, size)] ?? DEFAULT_STOCK;
+  const colors = productColors(product);
+  if (!colors.includes(color)) return 0;
+
+  // The original size-only count belongs to the original default color.
+  const legacyQuantity = color === colors[0] ? stock[variantKey(product.id, size)] : undefined;
+  return stock[variantKey(product.id, size, color)] ?? legacyQuantity ?? DEFAULT_STOCK;
 }
 
-export function bagQuantity(cart, productId, size) {
+export function bagQuantity(cart, productId, size, color) {
   return cart.reduce((total, item) => (
-    item.id === productId && item.size === size ? total + item.qty : total
+    item.id === productId && item.size === size && item.color === color ? total + item.qty : total
   ), 0);
 }
 
@@ -25,10 +32,10 @@ export function cartFitsStock(cart, stock, products) {
   const catalog = new Map(products.map(product => [product.id, product]));
   return cart.every(item => {
     if (!Number.isSafeInteger(item.qty) || item.qty < 1) return false;
-    const key = variantKey(item.id, item.size);
+    const key = variantKey(item.id, item.size, item.color);
     const quantity = (quantities.get(key) ?? 0) + item.qty;
     quantities.set(key, quantity);
-    return quantity <= stockFor(stock, catalog.get(item.id), item.size);
+    return quantity <= stockFor(stock, catalog.get(item.id), item.size, item.color);
   });
 }
 
@@ -43,7 +50,8 @@ export function confirmOrder(state, products, order, expectedRevision) {
   const stock = { ...state.stock };
   const catalog = new Map(products.map(product => [product.id, product]));
   for (const item of state.cart) {
-    stock[variantKey(item.id, item.size)] = stockFor(stock, catalog.get(item.id), item.size) - item.qty;
+    const key = variantKey(item.id, item.size, item.color);
+    stock[key] = stockFor(stock, catalog.get(item.id), item.size, item.color) - item.qty;
   }
   return {
     ...state,

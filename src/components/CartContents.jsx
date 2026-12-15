@@ -17,7 +17,7 @@ export default function CartContents({ t, lang, cart, subtotal, shipping, update
             lang={lang}
             updateQty={updateQty}
             stock={getCartStock(item)}
-            sizeQuantity={bagQuantity(cart, item.id, item.size)}
+            variantQuantity={bagQuantity(cart, item.id, item.size, item.color)}
           />
         )) : <div className="empty">
           <ShoppingBag size={40} />

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { isStockQuantity, productSizes, stockFor, variantKey } from '../utils/inventory.js';
+import { productColors } from '../utils/productMedia.js';
 
 const STORAGE_KEY = 'ln-inventory-store-v1';
 
@@ -60,15 +61,16 @@ export default function useInventory(products) {
     }
   }
 
-  function updateStock(product, size, quantity, restock) {
-    if (!productSizes(product).includes(size) || !isStockQuantity(quantity) || (restock && quantity === 0)) {
+  function updateStock(product, size, color, quantity, restock) {
+    if (!productSizes(product).includes(size) || !productColors(product).includes(color)
+        || !isStockQuantity(quantity) || (restock && quantity === 0)) {
       return Promise.resolve('invalidStock');
     }
 
     return commit(current => {
-      const nextQuantity = restock ? stockFor(current.stock, product, size) + quantity : quantity;
+      const nextQuantity = restock ? stockFor(current.stock, product, size, color) + quantity : quantity;
       if (!isStockQuantity(nextQuantity)) return { error: 'invalidStock' };
-      return { ...current, stock: { ...current.stock, [variantKey(product.id, size)]: nextQuantity } };
+      return { ...current, stock: { ...current.stock, [variantKey(product.id, size, color)]: nextQuantity } };
     });
   }
 
@@ -77,6 +79,6 @@ export default function useInventory(products) {
     state,
     commit,
     updateStock,
-    getStock: (product, size) => stockFor(state.stock, product, size),
+    getStock: (product, size, color) => stockFor(state.stock, product, size, color),
   };
 }
