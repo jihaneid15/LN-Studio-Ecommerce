@@ -1,0 +1,189 @@
+﻿.announcement {
+  background: #282820;
+  color: white;
+  padding: 10px 4px;
+  text-align: center;
+  font-size: clamp(8px, 2vw, 10px);
+  letter-spacing: .17em;
+}
+.header {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 86px;
+  padding: 0 4vw;
+  background: #fcfaf7;
+  border-bottom: 1px solid #ebe8e2;
+}
+.header button, .lookbook button {
+  display: grid;
+  place-items: center;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  min-height: 44px;
+}
+.header svg, .hero svg { stroke-width: 1.5 }
+.header .menu-toggle { display: none }
+.header nav, .head-actions, .head-actions button {
+  display: flex;
+  align-items: center;
+}
+.header nav {
+  gap: 2vw;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.header nav button { text-transform: inherit; letter-spacing: inherit }
+.header a:hover, .header button:hover { color: #89725b }
+.logo {
+  grid-column: 2;
+  font: 400 36px/1 'Playfair Display', Georgia, serif;
+  letter-spacing: -.06em;
+  text-align: center;
+}
+.logo span:first-child { color: #a48e76 }
+.logo-sub {
+  display: block;
+  font: 600 9px 'DM Sans', sans-serif;
+  letter-spacing: .39em;
+  padding-left: .39em;
+  margin-top: 5px;
+}
+.head-actions { justify-self: end; gap: 12px }
+.head-actions button { justify-content: center; min-width: 40px; gap: 7px; font-size: 13px }
+.bag-btn { position: relative }
+.bag-btn span {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  background: #272720;
+  color: white;
+  border-radius: 20px;
+  min-width: 17px;
+  padding: 0 3px;
+  font: 10px/17px Arial;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  background: #f1ece4;
+  min-height: clamp(530px, 76svh, min(60vw, 900px));
+}
+.hero-copy { align-self: center; padding: 5vw 4vw 5vw 7vw }
+.hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 10px;
+  color: #79644e;
+  font-weight: 600;
+}
+.hero .eyebrow::before { content: ''; width: 40px; height: 1px; background: #ab9277 }
+.hero h1 {
+  margin: 24px 0;
+  font: 400 clamp(42px, 5.35vw, 94px)/1.1 'Playfair Display', Georgia, serif;
+  letter-spacing: -.045em;
+}
+.hero em { display: block; color: #806a55 }
+[dir=rtl] .hero h1 { letter-spacing: normal; line-height: 1.35 }
+[dir=rtl] .hero em { font-style: normal }
+[dir=rtl] .hero .primary svg { transform: rotate(180deg) }
+.hero p { max-width: 355px; margin: 0; color: #655f56; line-height: 1.7 }
+.hero .primary {
+  margin-top: 32px;
+  gap: 30px;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+.hero .primary:hover { background: #594b3d }
+.lookbook { position: relative; background: #d3bfb2; touch-action: pan-y pinch-zoom }
+.lookbook img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+}
+.lookbook img[aria-hidden=false] { opacity: 1; z-index: 1 }
+.look-controls {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  padding: 65px 5% 4%;
+  background: linear-gradient(transparent, #22190f85);
+  color: white;
+}
+.look-controls > button { width: 44px; border: 1px solid #ffffffa1; border-radius: 50% }
+.look-controls > button:hover { background: #ffffff38 }
+.look-dots { display: flex; margin-inline: auto }
+.look-dots button { width: 30px }
+.look-dots button::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+.look-dots [aria-current=true]::before { background: white; outline: 1px solid #fff9; outline-offset: 4px }
+.look-controls > button:nth-last-child(2) { border: none; position: absolute; left: calc(50% + 50px) }
+.perks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  padding: 23px 4vw;
+  color: #746352;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  border-bottom: 1px solid #ebe8e2;
+}
+.perks span + span { border-inline-start: 1px solid #d8cec1 }
+@media (prefers-reduced-motion: no-preference) {
+  .lookbook img { transition: opacity 850ms ease }
+  .hero .primary { transition: background 200ms }
+}
+@media (max-width: 1050px) {
+  .header { height: 72px; padding: 0 2vw }
+  .header .menu-toggle { display: grid; width: 44px }
+  .header nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    background: #fcfaf7;
+    padding: 12px 6vw;
+    box-shadow: 0 12px 20px #26251f12;
+  }
+  .header nav.is-open { display: grid; justify-items: start; gap: 0 }
+  .header nav a { line-height: 44px }
+  .hero-copy { padding: 40px 4vw }
+}
+@media (max-width: 700px) {
+  .header { height: 64px }
+  .logo { font-size: 28px }
+  .logo-sub { font-size: 8px }
+  .head-actions { gap: 0 }
+  .head-actions button:first-child { position: absolute; inset-inline-start: calc(2vw + 44px) }
+  .head-actions button:first-child span { display: none }
+  .hero { grid-template-columns: 100%; min-height: 0 }
+  .lookbook { grid-row: 1; height: clamp(300px, 49svh, min(110vw, 540px)) }
+  .hero-copy { padding: 25px 6vw 32px; text-align: center }
+  .hero .eyebrow { font-size: 9px }
+  .hero .eyebrow::before { display: none }
+  .hero h1 { margin: 12px 0; font-size: clamp(34px, 9.4vw, 56px); text-wrap: balance }
+  .hero em { display: inline }
+  .hero p { margin: auto; font-size: 14px; line-height: 1.5 }
+  .hero .primary { margin-top: 20px; padding: 14px 20px; gap: 18px }
+  .perks { padding: 18px 0; font-size: 9px; letter-spacing: .08em; line-height: 1.6 }
+  .perks span { padding: 0 8px }
+}

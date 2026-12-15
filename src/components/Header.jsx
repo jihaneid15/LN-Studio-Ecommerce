@@ -1,30 +1,38 @@
-import React from 'react';
-import { Globe, Heart, Package, ShoppingBag } from 'lucide-react';
+﻿import React, { useState } from 'react';
+import { Globe, Heart, Menu, ShoppingBag, X } from 'lucide-react';
 
 export default function Header({ t, lang, setLang, count, onCart, onSaved, onAdmin }) {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  const Toggle = open ? X : Menu;
   return (
     <>
-      <div className="announcement">L&N STUDIO · CONTEMPORARY ESSENTIALS · EGYPT</div>
-      <header className="header">
-        <a className="logo" href="#">L<span>&</span>N<span className="logo-sub">STUDIO</span></a>
-        <nav>
+      <div className="announcement" dir="ltr">L&N STUDIO · CONTEMPORARY ESSENTIALS · EGYPT</div>
+      <header className="header" onKeyDown={e => {
+        if (open && e.key === 'Escape') {
+          close();
+          e.currentTarget.querySelector('.menu-toggle').focus();
+        }
+      }} onBlur={e => {
+        if (!e.currentTarget.contains(e.relatedTarget)) close();
+      }}>
+        <button className="menu-toggle" aria-label="Menu" aria-expanded={open}
+          aria-controls="main-nav" onClick={() => setOpen(!open)}>
+          <Toggle />
+        </button>
+        <nav id="main-nav" className={open ? 'is-open' : ''} onClick={close}>
           <a href="#collection">{t.products}</a>
-          <a href="#story">Our story</a>
+          <a href="#story">{lang === 'ar' ? 'قصتنا' : 'Our story'}</a>
           <button onClick={onAdmin}>{t.admin}</button>
         </nav>
-        <div className="head-actions">
-          <button className="mobile-manager" aria-label={t.admin} onClick={onAdmin}>
-            <Package size={19} />
-          </button>
+        <a className="logo" dir="ltr" href="#" onClick={close}>L<span>&</span>N<span className="logo-sub">STUDIO</span></a>
+        <div className="head-actions" onClick={close}>
           <button aria-label="Change language" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}>
-            <Globe size={19} />{' '}
-            {lang === 'en' ? 'العربية' : 'English'}
+            <Globe size={18} /><span>{lang === 'en' ? 'العربية' : 'English'}</span>
           </button>
-          <button aria-label="Favorites" onClick={onSaved}>
-            <Heart size={20} />
-          </button>
-          <button className="bag-btn" onClick={onCart} aria-label="Shopping cart">
-            <ShoppingBag size={20} />
+          <button aria-label="Favorites" onClick={onSaved}><Heart size={21} /></button>
+          <button className="bag-btn" onClick={onCart} aria-label={`Shopping cart (${count})`}>
+            <ShoppingBag size={21} />
             <span>{count}</span>
           </button>
         </div>
