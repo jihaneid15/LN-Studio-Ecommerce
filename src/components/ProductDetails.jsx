@@ -1,12 +1,17 @@
 import React, { useState } from 'react';
 import { ShoppingBag, X } from 'lucide-react';
 import { img, money } from '../utils/productDisplay.js';
+import { productSizes } from '../utils/inventory.js';
+import StockStatus from './StockStatus.jsx';
 
-export default function ProductDetails({ view, lang, t, add, onClose }) {
-  const [detailSize, setDetailSize] = useState(view.sizes?.[0] || 'One Size');
+export default function ProductDetails({ view, lang, t, add, canAdd, getStock, onClose }) {
+  const sizes = productSizes(view);
+  const [detailSize, setDetailSize] = useState(sizes[0]);
   const [detailColor, setDetailColor] = useState(view.colors?.[0] || 'Default');
   const [detailImage, setDetailImage] = useState(view.image);
   const images = view.colorImages?.[detailColor] || view.images || [];
+  const quantity = getStock(view, detailSize);
+  const canAddSelection = canAdd(view, detailSize);
 
   return (
     <div className="overlay" onMouseDown={onClose}>
@@ -29,7 +34,11 @@ export default function ProductDetails({ view, lang, t, add, onClose }) {
           <label>
             {t.size}
             <select value={detailSize} onChange={e => setDetailSize(e.target.value)}>
-              {(view.sizes || ['One Size']).map(s => <option key={s}>{s}</option>)}
+              {sizes.map(size => (
+                <option key={size} value={size}>
+                  {size}{getStock(view, size) === 0 ? ' · ' + t.outOfStock : ''}
+                </option>
+              ))}
             </select>
           </label>
           <label>Color<select value={detailColor} onChange={e => {
@@ -38,7 +47,8 @@ export default function ProductDetails({ view, lang, t, add, onClose }) {
           }}>
             {(view.colors || ['Default']).map(c => <option key={c}>{c}</option>)}
           </select></label>
-          <button className="primary" onClick={() => {
+          <StockStatus t={t} quantity={quantity} atBagLimit={quantity > 0 && !canAddSelection} />
+          <button className="primary" disabled={!canAddSelection} onClick={() => {
             add(view, detailSize, detailColor);
             onClose();
           }}>

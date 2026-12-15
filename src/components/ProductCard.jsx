@@ -1,8 +1,12 @@
 import React from 'react';
 import { Heart, Plus } from 'lucide-react';
 import { img, money } from '../utils/productDisplay.js';
+import { productSizes } from '../utils/inventory.js';
 
-export default function ProductCard({ product, t, lang, onView, onAdd, fav, onFav }) {
+export default function ProductCard({ product, t, lang, onView, onAdd, canAdd, getStock, fav, onFav }) {
+  const [defaultSize] = productSizes(product);
+  const defaultStock = getStock(product, defaultSize);
+  const canQuickAdd = canAdd(product, defaultSize);
   return (
     <article className="product">
       <div className="product-image" onClick={() => onView(product)} role="button" tabIndex={0} onKeyDown={e => e.key === 'Enter' && onView(product)}>
@@ -22,8 +26,8 @@ export default function ProductCard({ product, t, lang, onView, onAdd, fav, onFa
           <b>{money(product.price)}</b>
           {product.oldPrice && <del>{money(product.oldPrice)}</del>}
         </div>
-        <button className="add" onClick={() => onAdd(product, product.sizes?.[0] || 'One Size', product.colors?.[0] || 'Default')}>
-          {t.add}{' '}
+        <button className="add" disabled={!canQuickAdd} onClick={() => onAdd(product, defaultSize, product.colors?.[0] || 'Default')}>
+          {defaultStock === 0 ? `${defaultSize} · ${t.outOfStock}` : t.add}{' '}
           <Plus size={16} />
         </button>
       </div>

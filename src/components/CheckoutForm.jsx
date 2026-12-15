@@ -1,7 +1,7 @@
 import React from 'react';
 import { money } from '../utils/productDisplay.js';
 
-export default function CheckoutForm({ t, method, setMethod, cart, subtotal, shipping, message, submitOrder, onBack }) {
+export default function CheckoutForm({ t, method, setMethod, cart, subtotal, shipping, message, submitOrder, onBack, submitting }) {
   return (
     <div className="drawer-body">
       <button className="back" onClick={onBack}>← {t.back}</button>
@@ -13,7 +13,7 @@ export default function CheckoutForm({ t, method, setMethod, cart, subtotal, shi
         </label>
         <label>
           {t.phone}
-          <input name="phone" required pattern="[0-9+() -]{10,18}" autoComplete="tel" />
+          <input name="phone" required pattern={'[0-9+\\(\\) \\-]{10,18}'} autoComplete="tel" />
         </label>
         <label>
           {t.address}
@@ -30,7 +30,7 @@ export default function CheckoutForm({ t, method, setMethod, cart, subtotal, shi
           </div>
         </div>
         {message && <p className="message" role="status">{message}</p>}
-        <button className="primary" disabled={!cart.length}>{t.place}</button>
+        <button className="primary" disabled={!cart.length || submitting}>{t.place}</button>
       </form>
     </div>
   );

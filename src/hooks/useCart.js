@@ -1,23 +1,29 @@
-import { useState } from 'react';
-import useSaved from './useSaved.js';
+import { useRef, useState } from 'react';
+import { bagQuantity, cartFitsStock, confirmOrder, stockFor } from '../utils/inventory.js';
 
-export default function useCart(lang, t, onOpenCart) {
-  const [cart, setCart] = useSaved('ln-cart', []);
-  const [orders, setOrders] = useSaved('ln-orders', []);
+export default function useCart(lang, t, onOpenCart, inventory) {
+  const { state, commit, products } = inventory;
+  const { cart, orders, stock, cartRevision } = state;
   const [checkout, setCheckout] = useState(false);
   const [method, setMethod] = useState('cod');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const submitLock = useRef(false);
   const count = cart.reduce((total, item) => total + item.qty, 0);
   const subtotal = cart.reduce((total, item) => total + item.price * item.qty, 0);
   const shipping = subtotal >= 2000 || !subtotal ? 0 : 80;
 
-  const add = (product, size, color) => {
+  const canAdd = (product, size) => bagQuantity(cart, product.id, size) < stockFor(stock, product, size);
+  const getCartStock = item => stockFor(stock, products.find(product => product.id === item.id), item.size);
+  const hasStockConflict = !cartFitsStock(cart, stock, products);
+
+  const add = async (product, size, color) => {
     const key = product.id + '|' + size + '|' + color;
-    setCart(previousCart => {
-      if (previousCart.some(item => item.key === key)) {
-        return previousCart.map(item => item.key === key ? { ...item, qty: item.qty + 1 } : item);
+    const error = await commit(current => {
+      if (bagQuantity(current.cart, product.id, size) >= stockFor(current.stock, product, size)) {
+        return { error: 'stockLimit' };
       }
-      return [...previousCart, {
+      const item = {
         key,
         id: product.id,
         name_en: product.name_en,
@@ -27,20 +33,36 @@ export default function useCart(lang, t, onOpenCart) {
         size,
         color,
         qty: 1,
-      }];
+      };
+      const nextCart = current.cart.some(line => line.key === key)
+        ? current.cart.map(line => line.key === key ? { ...line, qty: line.qty + 1 } : line)
+        : [...current.cart, item];
+      return { ...current, cart: nextCart, cartRevision: current.cartRevision + 1 };
     });
     onOpenCart();
     setCheckout(false);
+    setMessage(error ? t[error] : '');
   };
 
-  const updateQty = (key, delta) => {
-    setCart(previousCart => previousCart
-      .map(item => item.key === key ? { ...item, qty: item.qty + delta } : item)
-      .filter(item => item.qty > 0));
+  const updateQty = async (key, delta) => {
+    const error = await commit(current => {
+      const item = current.cart.find(line => line.key === key);
+      if (!item) return { error: 'cartChanged' };
+      const product = products.find(product => product.id === item.id);
+      if (delta > 0 && bagQuantity(current.cart, item.id, item.size) + delta > stockFor(current.stock, product, item.size)) {
+        return { error: 'stockLimit' };
+      }
+      const nextCart = current.cart
+        .map(line => line.key === key ? { ...line, qty: line.qty + delta } : line)
+        .filter(line => line.qty > 0);
+      return { ...current, cart: nextCart, cartRevision: current.cartRevision + 1 };
+    });
+    setMessage(error ? t[error] : '');
   };
 
-  const submitOrder = event => {
+  const submitOrder = async event => {
     event.preventDefault();
+    if (submitLock.current || !cart.length) return;
     if (method === 'card') {
       setMessage(lang === 'ar'
         ? 'الدفع بالبطاقة غير متاح في النسخة التجريبية. اختاري الدفع عند الاستلام.'
@@ -53,21 +75,33 @@ export default function useCart(lang, t, onOpenCart) {
       name: form.get('name'),
       phone: form.get('phone'),
       address: form.get('address'),
-      items: cart,
       total: subtotal + shipping,
       method,
       date: new Date().toISOString(),
     };
-    setOrders(old => [order, ...old]);
-    setCart([]);
-    setCheckout(false);
-    setMessage(t.success);
+    submitLock.current = true;
+    setSubmitting(true);
+    try {
+      const error = await commit(current => confirmOrder(current, products, order, cartRevision));
+      if (error) {
+        setMessage(t[error]);
+      } else {
+        setCheckout(false);
+        setMessage(t.success);
+      }
+    } finally {
+      submitLock.current = false;
+      setSubmitting(false);
+    }
   };
   const backToCart = () => {
     setCheckout(false);
     setMessage('');
   };
-  const startCheckout = () => setCheckout(true);
+  const startCheckout = () => {
+    setMessage('');
+    setCheckout(true);
+  };
   const openCart = () => {
     onOpenCart();
     backToCart();
@@ -75,5 +109,6 @@ export default function useCart(lang, t, onOpenCart) {
   return {
     cart, orders, checkout, method, setMethod, message, count, subtotal, shipping,
     add, updateQty, submitOrder, openCart, startCheckout, backToCart,
+    canAdd, getCartStock, hasStockConflict, submitting,
   };
 }

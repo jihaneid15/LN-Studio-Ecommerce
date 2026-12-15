@@ -4,11 +4,11 @@ import ProductManager from './ProductManager.jsx';
 import CheckoutForm from './CheckoutForm.jsx';
 import CartContents from './CartContents.jsx';
 
-export default function StoreDrawer({ t, lang, panel, onClose, catalog, bag }) {
+export default function StoreDrawer({ t, lang, panel, onClose, catalog, bag, inventory }) {
   const { categories, createProduct } = catalog;
   const {
     checkout, orders, method, setMethod, cart, subtotal, shipping, message,
-    submitOrder, backToCart, startCheckout, updateQty,
+    submitOrder, backToCart, startCheckout, updateQty, getCartStock, hasStockConflict, submitting,
   } = bag;
 
   return (
@@ -21,7 +21,7 @@ export default function StoreDrawer({ t, lang, panel, onClose, catalog, bag }) {
           </button>
         </div>
         {panel === 'admin' ? (
-          <ProductManager t={t} categories={categories} orders={orders} createProduct={createProduct} />
+          <ProductManager t={t} lang={lang} categories={categories} orders={orders} createProduct={createProduct} inventory={inventory} />
         ) : checkout ? (
           <CheckoutForm
             t={t}
@@ -32,6 +32,7 @@ export default function StoreDrawer({ t, lang, panel, onClose, catalog, bag }) {
             shipping={shipping}
             message={message}
             submitOrder={submitOrder}
+            submitting={submitting}
             onBack={backToCart}
           />
         ) : (
@@ -42,10 +43,12 @@ export default function StoreDrawer({ t, lang, panel, onClose, catalog, bag }) {
             subtotal={subtotal}
             shipping={shipping}
             updateQty={updateQty}
+            getCartStock={getCartStock}
+            hasStockConflict={hasStockConflict}
             onCheckout={startCheckout}
           />
         )}
-        {message && panel === 'cart' && <p className="message">{message}</p>}
+        {message && panel === 'cart' && !checkout && <p className="message" role="status">{message}</p>}
       </aside>
     </div>
   );

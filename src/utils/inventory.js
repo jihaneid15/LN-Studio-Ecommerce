@@ -1,0 +1,59 @@
+export const DEFAULT_STOCK = 10;
+export const LOW_STOCK_THRESHOLD = 3;
+
+export function productSizes(product) {
+  return product.sizes?.length ? product.sizes : ['One Size'];
+}
+
+export function variantKey(productId, size) {
+  return JSON.stringify([productId, size]);
+}
+
+export function stockFor(stock, product, size) {
+  if (!product || !productSizes(product).includes(size)) return 0;
+  return stock[variantKey(product.id, size)] ?? DEFAULT_STOCK;
+}
+
+export function bagQuantity(cart, productId, size) {
+  return cart.reduce((total, item) => (
+    item.id === productId && item.size === size ? total + item.qty : total
+  ), 0);
+}
+
+export function cartFitsStock(cart, stock, products) {
+  const quantities = new Map();
+  const catalog = new Map(products.map(product => [product.id, product]));
+  return cart.every(item => {
+    if (!Number.isSafeInteger(item.qty) || item.qty < 1) return false;
+    const key = variantKey(item.id, item.size);
+    const quantity = (quantities.get(key) ?? 0) + item.qty;
+    quantities.set(key, quantity);
+    return quantity <= stockFor(stock, catalog.get(item.id), item.size);
+  });
+}
+
+export function confirmOrder(state, products, order, expectedRevision) {
+  if (state.cartRevision !== expectedRevision || !state.cart.length) {
+    return { error: 'cartChanged' };
+  }
+  if (!cartFitsStock(state.cart, state.stock, products)) {
+    return { error: 'stockConflict' };
+  }
+
+  const stock = { ...state.stock };
+  const catalog = new Map(products.map(product => [product.id, product]));
+  for (const item of state.cart) {
+    stock[variantKey(item.id, item.size)] = stockFor(stock, catalog.get(item.id), item.size) - item.qty;
+  }
+  return {
+    ...state,
+    stock,
+    orders: [{ ...order, items: state.cart }, ...state.orders],
+    cart: [],
+    cartRevision: state.cartRevision + 1,
+  };
+}
+
+export function isStockQuantity(quantity) {
+  return Number.isSafeInteger(quantity) && quantity >= 0;
+}

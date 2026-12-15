@@ -1,5 +1,5 @@
 import React from 'react';
-import { Globe, Heart, ShoppingBag } from 'lucide-react';
+import { Globe, Heart, Package, ShoppingBag } from 'lucide-react';
 
 export default function Header({ t, lang, setLang, count, onCart, onSaved, onAdmin }) {
   return (
@@ -13,6 +13,9 @@ export default function Header({ t, lang, setLang, count, onCart, onSaved, onAdm
           <button onClick={onAdmin}>{t.admin}</button>
         </nav>
         <div className="head-actions">
+          <button className="mobile-manager" aria-label={t.admin} onClick={onAdmin}>
+            <Package size={19} />
+          </button>
           <button aria-label="Change language" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}>
             <Globe size={19} />{' '}
             {lang === 'en' ? 'العربية' : 'English'}

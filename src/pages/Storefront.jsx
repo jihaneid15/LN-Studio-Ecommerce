@@ -9,6 +9,7 @@ import StoreDrawer from '../components/StoreDrawer.jsx';
 import useSaved from '../hooks/useSaved.js';
 import useCatalog from '../hooks/useCatalog.js';
 import useCart from '../hooks/useCart.js';
+import useInventory from '../hooks/useInventory.js';
 import copy from '../utils/copy.js';
 
 export default function Storefront() {
@@ -18,8 +19,9 @@ export default function Storefront() {
   const t = copy[lang];
   const closePanel = () => setPanel('');
   const catalog = useCatalog(closePanel);
-  const bag = useCart(lang, t, () => setPanel('cart'));
-  const { count, openCart, add } = bag;
+  const inventory = useInventory(catalog.products);
+  const bag = useCart(lang, t, () => setPanel('cart'), inventory);
+  const { count, openCart, add, canAdd } = bag;
   const { showSaved } = catalog;
 
   return (
@@ -41,15 +43,26 @@ export default function Storefront() {
           catalog={catalog}
           openProduct={setView}
           add={add}
+          canAdd={canAdd}
+          getStock={inventory.getStock}
         />
         <Story t={t} />
       </main>
       <Footer />
       {view && (
-        <ProductDetails key={view.id} view={view} lang={lang} t={t} add={add} onClose={() => setView(null)} />
+        <ProductDetails
+          key={view.id}
+          view={view}
+          lang={lang}
+          t={t}
+          add={add}
+          canAdd={canAdd}
+          getStock={inventory.getStock}
+          onClose={() => setView(null)}
+        />
       )}
       {panel && (
-        <StoreDrawer t={t} lang={lang} panel={panel} onClose={closePanel} catalog={catalog} bag={bag} />
+        <StoreDrawer t={t} lang={lang} panel={panel} onClose={closePanel} catalog={catalog} bag={bag} inventory={inventory} />
       )}
     </div>
   );

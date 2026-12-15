@@ -1,7 +1,8 @@
 import React from 'react';
 import { money } from '../utils/productDisplay.js';
+import InventoryManager from './InventoryManager.jsx';
 
-export default function ProductManager({ t, categories, orders, createProduct }) {
+export default function ProductManager({ t, lang, categories, orders, createProduct, inventory }) {
   return (
     <div className="drawer-body">
       <p className="note">Demo product manager — changes are saved in this browser only. Not a secure admin dashboard.</p>
@@ -14,6 +15,7 @@ export default function ProductManager({ t, categories, orders, createProduct })
         <label>Existing image path (optional)<input name="image" placeholder="images/Classic White Tee.png" /></label>
         <button className="primary">{t.save}</button>
       </form>
+      <InventoryManager inventory={inventory} t={t} lang={lang} />
       <h3>Local orders: {orders.length}</h3>
       {orders.map(o => <p className="order" key={o.id}>#{o.id} · {o.name} · {money(o.total)}</p>)}
     </div>

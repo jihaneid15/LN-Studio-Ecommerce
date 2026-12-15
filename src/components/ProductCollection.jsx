@@ -2,7 +2,7 @@ import React from 'react';
 import CollectionFilters from './CollectionFilters.jsx';
 import ProductCard from './ProductCard.jsx';
 
-export default function ProductCollection({ t, lang, catalog, openProduct, add }) {
+export default function ProductCollection({ t, lang, catalog, openProduct, add, canAdd, getStock }) {
   const {
     onlyFav, filtered, favorites, toggleFav, categories, category, setCategory,
     query, setQuery, sizes, size, setSize, sort, setSort, clearFilters,
@@ -41,6 +41,8 @@ export default function ProductCollection({ t, lang, catalog, openProduct, add }
               lang={lang}
               onView={openProduct}
               onAdd={add}
+              canAdd={canAdd}
+              getStock={getStock}
               fav={favorites.includes(product.id)}
               onFav={toggleFav}
             />

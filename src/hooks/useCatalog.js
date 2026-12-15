@@ -67,6 +67,6 @@ export default function useCatalog(onProductCreated) {
   };
   return {
     categories, category, setCategory, query, setQuery, sizes, size, setSize, sort, setSort,
-    onlyFav, filtered, favorites, toggleFav, showSaved, clearFilters, createProduct,
+    onlyFav, filtered, favorites, toggleFav, showSaved, clearFilters, createProduct, products,
   };
 }

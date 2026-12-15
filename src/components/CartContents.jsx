@@ -2,12 +2,24 @@ import React from 'react';
 import { ShoppingBag, ArrowRight } from 'lucide-react';
 import { money } from '../utils/productDisplay.js';
 import CartItem from './CartItem.jsx';
+import { bagQuantity } from '../utils/inventory.js';
 
-export default function CartContents({ t, lang, cart, subtotal, shipping, updateQty, onCheckout }) {
+export default function CartContents({ t, lang, cart, subtotal, shipping, updateQty, onCheckout, getCartStock, hasStockConflict }) {
   return (
     <>
       <div className="drawer-body">
-        {cart.length ? cart.map(item => <CartItem key={item.key} item={item} t={t} lang={lang} updateQty={updateQty} />) : <div className="empty">
+        {hasStockConflict && <p className="note" role="status">{t.stockConflict}</p>}
+        {cart.length ? cart.map(item => (
+          <CartItem
+            key={item.key}
+            item={item}
+            t={t}
+            lang={lang}
+            updateQty={updateQty}
+            stock={getCartStock(item)}
+            sizeQuantity={bagQuantity(cart, item.id, item.size)}
+          />
+        )) : <div className="empty">
           <ShoppingBag size={40} />
           <p>{t.empty}</p>
         </div>}
