@@ -1,0 +1,28 @@
+import React from 'react';
+import { Minus, Plus, Trash2 } from 'lucide-react';
+import { img, money } from '../utils/productDisplay.js';
+
+export default function CartItem({ item, t, lang, updateQty }) {
+  return (
+    <div className="cart-item">
+      <img src={img(item.image)} alt={item.name_en} />
+      <div>
+        <h3>{lang === 'ar' ? item.name_ar : item.name_en}</h3>
+        <small>{item.size} · {item.color}</small>
+        <b>{money(item.price * item.qty)}</b>
+        <div className="qty">
+          <button onClick={() => updateQty(item.key, -1)} aria-label="Decrease">
+            <Minus size={15} />
+          </button>
+          {item.qty}
+          <button onClick={() => updateQty(item.key, 1)} aria-label="Increase">
+            <Plus size={15} />
+          </button>
+          <button onClick={() => updateQty(item.key, -item.qty)} aria-label={t.remove}>
+            <Trash2 size={16} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

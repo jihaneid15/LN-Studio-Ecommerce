@@ -1,0 +1,56 @@
+import React, { useState } from 'react';
+import Header from '../components/Header.jsx';
+import Hero from '../components/Hero.jsx';
+import ProductCollection from '../components/ProductCollection.jsx';
+import Story from '../components/Story.jsx';
+import Footer from '../components/Footer.jsx';
+import ProductDetails from '../components/ProductDetails.jsx';
+import StoreDrawer from '../components/StoreDrawer.jsx';
+import useSaved from '../hooks/useSaved.js';
+import useCatalog from '../hooks/useCatalog.js';
+import useCart from '../hooks/useCart.js';
+import copy from '../utils/copy.js';
+
+export default function Storefront() {
+  const [lang, setLang] = useSaved('ln-lang', 'en');
+  const [view, setView] = useState(null);
+  const [panel, setPanel] = useState('');
+  const t = copy[lang];
+  const closePanel = () => setPanel('');
+  const catalog = useCatalog(closePanel);
+  const bag = useCart(lang, t, () => setPanel('cart'));
+  const { count, openCart, add } = bag;
+  const { showSaved } = catalog;
+
+  return (
+    <div dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+      <Header
+        t={t}
+        lang={lang}
+        setLang={setLang}
+        count={count}
+        onCart={openCart}
+        onSaved={showSaved}
+        onAdmin={() => setPanel('admin')}
+      />
+      <main>
+        <Hero t={t} />
+        <ProductCollection
+          t={t}
+          lang={lang}
+          catalog={catalog}
+          openProduct={setView}
+          add={add}
+        />
+        <Story t={t} />
+      </main>
+      <Footer />
+      {view && (
+        <ProductDetails key={view.id} view={view} lang={lang} t={t} add={add} onClose={() => setView(null)} />
+      )}
+      {panel && (
+        <StoreDrawer t={t} lang={lang} panel={panel} onClose={closePanel} catalog={catalog} bag={bag} />
+      )}
+    </div>
+  );
+}

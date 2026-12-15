@@ -1,0 +1,52 @@
+import React from 'react';
+import CollectionFilters from './CollectionFilters.jsx';
+import ProductCard from './ProductCard.jsx';
+
+export default function ProductCollection({ t, lang, catalog, openProduct, add }) {
+  const {
+    onlyFav, filtered, favorites, toggleFav, categories, category, setCategory,
+    query, setQuery, sizes, size, setSize, sort, setSort, clearFilters,
+  } = catalog;
+
+  return (
+    <section id="collection" className="collection">
+      <div className="section-top">
+        <div>
+          <span className="eyebrow">SHOP THE EDIT</span>
+          <h2>{onlyFav ? t.favorites : t.products}</h2>
+        </div>
+        <p>{filtered.length} pieces</p>
+      </div>
+      <CollectionFilters
+        t={t}
+        categories={categories}
+        category={category}
+        setCategory={setCategory}
+        query={query}
+        setQuery={setQuery}
+        sizes={sizes}
+        size={size}
+        setSize={setSize}
+        sort={sort}
+        setSort={setSort}
+        clearFilters={clearFilters}
+      />
+      {filtered.length ? (
+        <div className="products">
+          {filtered.map(product => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              t={t}
+              lang={lang}
+              onView={openProduct}
+              onAdd={add}
+              fav={favorites.includes(product.id)}
+              onFav={toggleFav}
+            />
+          ))}
+        </div>
+      ) : <p className="empty">{t.no}</p>}
+    </section>
+  );
+}
