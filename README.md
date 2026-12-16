@@ -13,6 +13,30 @@ npm run dev
 
 Open the local URL shown by Vite. For a production build, run `npm run build`.
 
+## Optional Supabase connection
+
+Open `.env.local` next to `package.json` (copy `.env.example` if needed). Paste
+the HTTPS project URL after `VITE_SUPABASE_URL=` and the public key beginning
+with `sb_publishable_` after `VITE_SUPABASE_PUBLISHABLE_KEY=`. Only use public
+values in Vite client variables. Leave both blank to keep Supabase disabled.
+
+Restart `npm run dev`, open the local storefront and run this in the browser console
+to check the connection on demand.
+
+```js
+await (await import('/src/lib/supabase.js')).verifySupabaseConnection()
+```
+
+This optional HEAD check tests public read access to product IDs. On page load,
+the storefront reads categories, products, variants, stock and images together
+using the publishable key. Configure both variables before the production build.
+Only a build with both settings blank uses the bundled demo catalog. A failed
+request offers a retry, and an empty response stays empty.
+
+Checkout, order history, custom products and inventory edits remain browser-local.
+For Supabase variants, the displayed quantity is capped at the latest fetched
+stock. Reload to refresh it. Local orders never decrement Supabase inventory.
+
 ## Features
 
 - Product cards and detail galleries with color swatches, image arrows, touch swipes, and keyboard navigation. Details retain clickable thumbnails. Fade and hover effects follow the browser's reduced-motion preference.

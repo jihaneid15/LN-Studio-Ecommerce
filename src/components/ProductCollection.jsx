@@ -1,6 +1,7 @@
 import React from 'react';
 import CollectionFilters from './CollectionFilters.jsx';
 import ProductCard from './ProductCard.jsx';
+import CatalogStatus from './CatalogStatus.jsx';
 import './Collection.css';
 
 export default function ProductCollection({ t, lang, catalog, openProduct, add, canAdd, getStock }) {
@@ -16,7 +17,8 @@ export default function ProductCollection({ t, lang, catalog, openProduct, add, 
           <span className="eyebrow">{t.collectionEdit}</span>
           <h2>{onlyFav ? t.favorites : t.products}</h2>
         </div>
-        <p role="status">{filtered.length} {filtered.length === 1 ? t.piece : t.pieces}</p>
+        {!catalog.loading && !catalog.failed &&
+          <p role="status">{filtered.length} {filtered.length === 1 ? t.piece : t.pieces}</p>}
       </div>
       <CollectionFilters
         t={t}
@@ -32,7 +34,7 @@ export default function ProductCollection({ t, lang, catalog, openProduct, add, 
         setSort={setSort}
         clearFilters={clearFilters}
       />
-      {filtered.length ? (
+      {catalog.loading || catalog.failed ? <CatalogStatus catalog={catalog} t={t} /> : filtered.length ? (
         <div className="products">
           {filtered.map(product => (
             <ProductCard

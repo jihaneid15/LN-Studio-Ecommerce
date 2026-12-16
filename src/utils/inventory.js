@@ -19,7 +19,13 @@ export function stockFor(stock, product, size, color) {
   // The original size-only count belongs to the original default color.
   const originalColor = product.legacyStockColor ?? colors[0];
   const legacyQuantity = color === originalColor ? stock[variantKey(product.id, size)] : undefined;
-  return stock[variantKey(product.id, size, color)] ?? legacyQuantity ?? DEFAULT_STOCK;
+  const key = variantKey(product.id, size, color);
+  const local = stock[key] ?? legacyQuantity;
+  if (!product.catalogStock) return local ?? DEFAULT_STOCK;
+  // Local demo orders can reduce availability, but cannot sell a missing or
+  // depleted remote option. Do not rewrite the saved browser inventory.
+  const available = product.catalogStock[key] ?? 0;
+  return Math.min(local ?? available, available);
 }
 
 export function bagQuantity(cart, productId, size, color) {

@@ -16,9 +16,11 @@ export default function Storefront() {
   const [lang, setLang] = useSaved('ln-lang', 'en');
   const [view, setView] = useState(null);
   const [panel, setPanel] = useState('');
-  const t = copy[lang];
   const closePanel = () => setPanel('');
   const catalog = useCatalog(closePanel);
+  const t = lang === 'ar' && catalog.categoryLabels
+    ? { ...copy.ar, categoryLabels: { ...copy.ar.categoryLabels, ...catalog.categoryLabels } }
+    : copy[lang];
   const inventory = useInventory(catalog.products);
   const bag = useCart(lang, t, () => setPanel('cart'), inventory);
   const { count, openCart, add, canAdd } = bag;

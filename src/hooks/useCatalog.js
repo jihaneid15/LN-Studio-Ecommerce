@@ -1,10 +1,46 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import initialProducts from '../products.json';
 import useSaved from './useSaved.js';
+import { readCatalog } from '../lib/catalog.js';
 
-const sizes = ['All', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', 'One Size'];
+const sizeOrder = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', 'One Size'];
+const connected = Boolean(import.meta.env.VITE_SUPABASE_URL?.trim() ||
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim());
 
 export default function useCatalog(onProductCreated) {
+  const [remote, setRemote] = useState(connected ? null : { products: initialProducts });
+  const [attempt, setAttempt] = useState(0);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!connected) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      controller.abort();
+      setFailed(true);
+    }, 10000);
+    async function load() {
+      try {
+        const { supabase } = await import('../lib/supabase.js');
+        if (controller.signal.aborted) return;
+        if (!supabase) throw new Error('Invalid catalog configuration');
+        const catalog = await readCatalog(supabase, controller.signal);
+        if (!controller.signal.aborted) setRemote(catalog);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    load();
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [attempt]);
+  function retry() {
+    setFailed(false);
+    setAttempt(n => n + 1);
+  }
   const [custom, setCustom] = useSaved('ln-products', []);
   const [favorites, setFavorites] = useSaved('ln-favs', []);
   const [query, setQuery] = useState('');
@@ -12,8 +48,12 @@ export default function useCatalog(onProductCreated) {
   const [size, setSize] = useState('All');
   const [sort, setSort] = useState('featured');
   const [onlyFav, setOnlyFav] = useState(false);
-  const products = [...initialProducts, ...custom];
-  const categories = ['All', ...new Set(products.map(p => p.category))];
+  const base = remote?.products ?? [];
+  const products = [...base, ...custom.filter(item => !base.some(p => p.id === item.id))];
+  const available = new Set(products.flatMap(p => p.sizes));
+  const sizes = ['All', ...sizeOrder.filter(size => available.has(size)),
+    ...[...available].filter(size => size && !sizeOrder.includes(size))];
+  const categories = ['All', ...new Set([...(remote?.categories ?? []), ...products.map(p => p.category)])];
   const searchTerm = query.toLowerCase();
   const filtered = products.filter(product => {
     const searchableText = [
@@ -66,6 +106,7 @@ export default function useCatalog(onProductCreated) {
     document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
   };
   return {
+    loading: !remote && !failed, failed, retry, categoryLabels: remote?.categoryLabels,
     categories, category, setCategory, query, setQuery, sizes, size, setSize, sort, setSort,
     onlyFav, setOnlyFav, filtered, favorites, toggleFav, showSaved, clearFilters, createProduct, products,
   };

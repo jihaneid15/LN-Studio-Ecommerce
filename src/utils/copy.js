@@ -1,5 +1,8 @@
 export default {
   en: {
+    loadingCatalog: 'Loading the collection…',
+    catalogError: 'We couldn’t load the collection. Check your connection and try again.',
+    retryCatalog: 'Try again',
     shop: 'Shop collection',
     hero: 'Quiet luxury, everyday confidence.',
     subtitle: 'Modern essentials. Timeless silhouettes. Curated to feel like you.',
@@ -60,6 +63,9 @@ export default {
     storageError: 'Changes could not be saved in this browser. Try again.',
   },
   ar: {
+    loadingCatalog: 'جارٍ تحميل المجموعة…',
+    catalogError: 'تعذّر تحميل المجموعة. تحقّقي من اتصالك بالإنترنت وحاولي مرة أخرى.',
+    retryCatalog: 'إعادة المحاولة',
     shop: 'تسوقي المجموعة',
     hero: 'أناقة هادئة، وثقة كل يوم.',
     subtitle: 'قطع عصرية وتصميمات بسيطة تناسب أسلوبك.',

@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import ProductManager from './ProductManager.jsx';
 import CheckoutForm from './CheckoutForm.jsx';
 import CartContents from './CartContents.jsx';
+import CatalogStatus from './CatalogStatus.jsx';
 
 export default function StoreDrawer({ t, lang, panel, onClose, catalog, bag, inventory }) {
   const { categories, createProduct } = catalog;
@@ -20,7 +21,7 @@ export default function StoreDrawer({ t, lang, panel, onClose, catalog, bag, inv
             <X />
           </button>
         </div>
-        {panel === 'admin' ? (
+        {catalog.loading || catalog.failed ? <CatalogStatus catalog={catalog} t={t} /> : panel === 'admin' ? (
           <ProductManager t={t} lang={lang} categories={categories} orders={orders} createProduct={createProduct} inventory={inventory} />
         ) : checkout ? (
           <CheckoutForm
