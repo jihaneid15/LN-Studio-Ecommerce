@@ -1,6 +1,7 @@
 import React from 'react';
 import CollectionFilters from './CollectionFilters.jsx';
 import ProductCard from './ProductCard.jsx';
+import './Collection.css';
 
 export default function ProductCollection({ t, lang, catalog, openProduct, add, canAdd, getStock }) {
   const {
@@ -12,10 +13,10 @@ export default function ProductCollection({ t, lang, catalog, openProduct, add, 
     <section id="collection" className="collection">
       <div className="section-top">
         <div>
-          <span className="eyebrow">SHOP THE EDIT</span>
+          <span className="eyebrow">{t.collectionEdit}</span>
           <h2>{onlyFav ? t.favorites : t.products}</h2>
         </div>
-        <p>{filtered.length} pieces</p>
+        <p role="status">{filtered.length} {filtered.length === 1 ? t.piece : t.pieces}</p>
       </div>
       <CollectionFilters
         t={t}

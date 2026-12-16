@@ -2,10 +2,11 @@
   {
     "id": "d1",
     "gender": "women",
-    "name_en": "Minimal Satin Slip Dress (H&M insp.)",
-    "name_ar": "فستان ساتان سيمبل",
-    "price": 1500,
-    "oldPrice": 2100,
+    "name_en": "Satin Maxi Dress",
+    "name_ar": "فستان ساتان طويل",
+    "description_en": "Soft folds frame the neckline of this floor-length satin dress. A low, draped back catches the light as you turn.",
+    "description_ar": "فستان ساتان طويل ينساب حتى الأرض، بثنيات ناعمة عند الصدر وظهر مفتوح تلتقط طيّاته الضوء مع كل حركة.",
+    "price": 1850,
     "rating": 4.9,
     "category": "Dresses",
     "sizes": [
@@ -13,22 +14,28 @@
       "S",
       "M",
       "L",
-      "XL",
-      "2XL",
-      "3XL"
+      "XL"
     ],
     "colors": [
       "Champagne",
-      "Black"
+      "Black",
+      "Olive"
     ],
-    "image": "images/Minimal Satin Slip Dress.png",
-    "images": [
-      "images/Minimal Satin Slip Dress.png"
-    ],
-    "tags": [
-      "New",
-      "Offer"
-    ]
+    "image": "images/satin-champagne-front.png",
+    "colorImages": {
+      "Champagne": [
+        "images/satin-champagne-front.png",
+        "images/satin-champagne-side.png",
+        "images/satin-champagne-detail.png",
+        "images/satin-champagne-back.png"
+      ],
+      "Black": [
+        "images/satin-black-front.png"
+      ],
+      "Olive": [
+        "images/satin-olive-front.png"
+      ]
+    }
   },
   {
     "id": "d2",
@@ -61,31 +68,28 @@
   {
     "id": "d3",
     "gender": "women",
-    "name_en": "Flowy Layered Dress",
-    "name_ar": "فستان كلوش لايرز",
-    "price": 1400,
-    "oldPrice": 1750,
-    "category": "Dresses",
+    "name_en": "Mini Dress",
+    "name_ar": "فستان قصير",
+    "description_en": "A short, softly layered dress with a skirt that moves with every step. Pair it with simple flats for a sunlit afternoon.",
+    "description_ar": "فستان قصير بطبقات ناعمة وتنورة تنساب مع كل خطوة. نسّقيه مع حذاء مسطّح بسيط لإطلالة نهارية خفيفة.",
+    "price": 1450,
     "rating": 4.8,
-    "tags": [
-      "New"
-    ],
-    "image": "images/yellow_dress_1.webp",
-    "images": [
-      "images/yellow_dress_1.webp"
-    ],
+    "category": "Dresses",
     "sizes": [
+      "XS",
       "S",
       "M",
-      "L"
+      "L",
+      "XL"
     ],
     "colors": [
       "Yellow",
-      "Baby Blue",
       "Black",
       "Blue",
+      "Baby Blue",
       "Brown"
     ],
+    "image": "images/yellow_dress_1.webp",
     "colorImages": {
       "Yellow": [
         "images/yellow_dress_1.webp",
@@ -96,14 +100,14 @@
         "images/yellow_dress_6.webp",
         "images/yellow_dress_7.webp"
       ],
-      "Baby Blue": [
-        "images/babyblue_dress_1.webp"
-      ],
       "Black": [
         "images/black_dress_1.webp"
       ],
       "Blue": [
         "images/blue_dress_1.webp"
+      ],
+      "Baby Blue": [
+        "images/babyblue_dress_1.webp"
       ],
       "Brown": [
         "images/brown_dress_1.webp"
@@ -171,25 +175,34 @@
   {
     "id": "bNew1",
     "gender": "women",
-    "name_en": "Structured Shoulder Bag (Shein insp.)",
-    "name_ar": "شنطة كتف فورمال",
-    "price": 980,
+    "name_en": "Structured Handbag",
+    "name_ar": "حقيبة يد بهيكل محدّد",
+    "description_en": "A sculpted top handle and a gold-tone clasp accent the clean lines of this structured bag. Carry it by hand or over the shoulder.",
+    "description_ar": "حقيبة يد بخطوط محدّدة ومقبض علوي مقوّس، يزيّنها قفل ذهبي اللون. احمليها باليد أو على الكتف.",
+    "price": 1350,
     "rating": 4.6,
     "category": "Bags",
     "sizes": [
       "One Size"
     ],
     "colors": [
+      "Cream",
       "Black",
       "Brown"
     ],
-    "image": "images/Structured Shoulder Bag.png",
-    "images": [
-      "images/Structured Shoulder Bag.png"
-    ],
-    "tags": [
-      "Hot"
-    ]
+    "legacyStockColor": "Black",
+    "image": "images/structured-bag-cream-front.png",
+    "colorImages": {
+      "Cream": [
+        "images/structured-bag-cream-front.png"
+      ],
+      "Black": [
+        "images/structured-bag-black-front.png"
+      ],
+      "Brown": [
+        "images/structured-bag-brown-front.png"
+      ]
+    }
   },
   {
     "id": "bNew2",
@@ -245,8 +258,10 @@
   {
     "id": "c2",
     "gender": "women",
-    "name_en": "Wide-Leg Pants (Beige, Zara vibe)",
-    "name_ar": "بنطلون واسع بيچ",
+    "name_en": "Tailored Wide-Leg Pants",
+    "name_ar": "بنطال واسع الساق بقصّة كلاسيكية",
+    "description_en": "A defined high waist opens into soft front pleats and a wide leg. Wear with a tucked-in shirt to show the tailoring.",
+    "description_ar": "بنطال بخصر مرتفع وثنيات أمامية تنسدل في قصّة واسعة الساق. ارتديه مع قميص داخل الخصر لإبراز تفاصيل القصّة.",
     "price": 1200,
     "rating": 4.7,
     "category": "Clothing",
@@ -255,20 +270,26 @@
       "S",
       "M",
       "L",
-      "XL",
-      "2XL",
-      "3XL"
+      "XL"
     ],
     "colors": [
-      "Beige"
+      "Cream",
+      "Black",
+      "Brown"
     ],
-    "image": "images/Wide-Leg Pants.png",
-    "images": [
-      "images/Wide-Leg Pants.png"
-    ],
-    "tags": [
-      "Trending"
-    ]
+    "legacyStockColor": "Beige",
+    "image": "images/pants-cream-front.png",
+    "colorImages": {
+      "Cream": [
+        "images/pants-cream-front.png"
+      ],
+      "Black": [
+        "images/pants-black-front.png"
+      ],
+      "Brown": [
+        "images/pants-brown-front.png"
+      ]
+    }
   },
   {
     "id": "ivory-double-breasted-suit",
@@ -290,6 +311,40 @@
       ],
       "Baby Blue": ["images/babyblue-suit-front.png"],
       "Burgundy": ["images/burgundy-suit-front.png"]
+    }
+  },
+  {
+    "id": "satin-elegance-shirt",
+    "gender": "women",
+    "name_en": "Satin Elegance Shirt",
+    "name_ar": "قميص إليغانس من الساتان",
+    "description_en": "A pointed collar gives structure to the fluid drape of satin. Leave the neckline open and turn back the cuffs for a relaxed finish.",
+    "description_ar": "قميص ساتان انسيابي بياقة مدبّبة تضفي على القصّة لمسة كلاسيكية. اتركي الزرّ العلوي مفتوحاً واطوي الأكمام لإطلالة مريحة.",
+    "price": 950,
+    "category": "Clothing",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Brown",
+      "Navy",
+      "Olive"
+    ],
+    "image": "images/satin-shirt-brown-front.png",
+    "colorImages": {
+      "Brown": [
+        "images/satin-shirt-brown-front.png"
+      ],
+      "Navy": [
+        "images/satin-shirt-navy-front.png"
+      ],
+      "Olive": [
+        "images/satin-shirt-olive-front.png"
+      ]
     }
   }
 ]

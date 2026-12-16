@@ -20,7 +20,24 @@ export const swatchColors = {
   Cream: '#f1e7d3',
   'Dark Denim': '#334453',
   Ivory: '#f5efdf',
+  Navy: '#202d4d',
+  Olive: '#747246',
   Taupe: '#9e8d7e',
   White: '#fff',
   Yellow: '#e8ca68',
 };
+
+export function supportingViews(views, current, limit = 2) {
+  const seen = new Set([current.path]);
+  const result = [];
+  const same = views.filter(view => view.color === current.color);
+  const others = views.filter(view => view.color !== current.color);
+  const fronts = others.filter(view => view.index === 0);
+  for (const view of [...same, ...fronts, ...others]) {
+    if (seen.has(view.path)) continue;
+    seen.add(view.path);
+    result.push(view);
+    if (result.length === limit) break;
+  }
+  return result;
+}

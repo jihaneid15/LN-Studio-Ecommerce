@@ -53,7 +53,7 @@ export default function useGallery(images, rtl) {
 
   return {
     index,
-    select: position => setSelection({ imageSet, index: position }),
+    select: (position, target = images) => setSelection({ imageSet: JSON.stringify(target), index: position }),
     move,
     hasMultiple,
     gestureHandlers: {

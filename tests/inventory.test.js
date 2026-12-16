@@ -66,7 +66,9 @@ test('galleries use only the selected color images or the original shared galler
   const bag = products.find(item => item.id === 'bNew1');
   assert.equal(productImages(dress, 'Yellow').length, 7);
   assert.deepEqual(productImages(dress, 'Baby Blue'), ['images/babyblue_dress_1.webp']);
-  assert.deepEqual(productImages(bag, 'Brown'), [bag.image]);
+  assert.deepEqual(productImages(bag, 'Brown'), ['images/structured-bag-brown-front.png']);
+  const shared = products.find(item => item.id === 'bNew2');
+  assert.deepEqual(productImages(shared, 'Chocolate'), [shared.image]);
   for (const item of products) {
     for (const color of productColors(item)) {
       for (const path of productImages(item, color)) {
@@ -74,6 +76,19 @@ test('galleries use only the selected color images or the original shared galler
       }
     }
   }
+});
+
+test('new cream variants do not inherit old black or beige quantities', () => {
+  const bag = products.find(item => item.id === 'bNew1');
+  const pants = products.find(item => item.id === 'c2');
+  const stock = {
+    [variantKey(bag.id, 'One Size')]: 0,
+    [variantKey(pants.id, 'M')]: 3,
+    [variantKey(pants.id, 'M', 'Beige')]: 2,
+  };
+  assert.equal(stockFor(stock, bag, 'One Size', 'Black'), 0);
+  assert.equal(stockFor(stock, bag, 'One Size', 'Cream'), 10);
+  assert.equal(stockFor(stock, pants, 'M', 'Cream'), 10);
 });
 
 test('the suit is one product with five color-specific photos and fifteen stock variants', () => {

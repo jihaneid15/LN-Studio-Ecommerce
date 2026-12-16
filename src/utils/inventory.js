@@ -17,7 +17,8 @@ export function stockFor(stock, product, size, color) {
   if (!colors.includes(color)) return 0;
 
   // The original size-only count belongs to the original default color.
-  const legacyQuantity = color === colors[0] ? stock[variantKey(product.id, size)] : undefined;
+  const originalColor = product.legacyStockColor ?? colors[0];
+  const legacyQuantity = color === originalColor ? stock[variantKey(product.id, size)] : undefined;
   return stock[variantKey(product.id, size, color)] ?? legacyQuantity ?? DEFAULT_STOCK;
 }
 
