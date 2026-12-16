@@ -72,11 +72,13 @@ export default function Footer({ t, lang, catalog, onCart }) {
         <FooterGroup title={ar ? 'تسوّقي' : 'Shop'}>
           {catalog.categories.map(category => (
             <a key={category} href="#collection" onClick={() => browse(category)}>
-              {category === 'All' ? t.all : category}
+              {category === 'All' ? t.all : t.categoryLabels?.[category] ?? category}
             </a>
           ))}
         </FooterGroup>
         <FooterGroup title={ar ? 'خدمة العملاء' : 'Customer Care'}>
+          {catalog.settings.contact_email && <a href={'mailto:' + catalog.settings.contact_email}>{catalog.settings.contact_email}</a>}
+          {catalog.settings.contact_phone && <a dir="ltr" href={'tel:' + catalog.settings.contact_phone}>{catalog.settings.contact_phone}</a>}
           <button onClick={onCart}>{t.cart}</button>
           <a href="#collection" onClick={() => {
             catalog.clearFilters();
@@ -90,7 +92,7 @@ export default function Footer({ t, lang, catalog, onCart }) {
       </div>
       <div className="footer-base">
         <Wordmark />
-        <small dir="ltr">© {new Date().getFullYear()} L&N Studio</small>
+        <small dir="ltr">© {new Date().getFullYear()} {catalog.settings.store_name}</small>
         <SocialIcons />
       </div>
     </footer>

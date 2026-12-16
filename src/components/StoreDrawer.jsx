@@ -13,11 +13,11 @@ export default function StoreDrawer({ t, lang, panel, onClose, catalog, bag, inv
   } = bag;
 
   return (
-    <div className="overlay" onMouseDown={onClose}>
+    <div className="overlay" onMouseDown={submitting ? undefined : onClose}>
       <aside className="drawer" onMouseDown={e => e.stopPropagation()}>
         <div className="drawer-head">
           <h2>{panel === 'admin' ? t.admin : checkout ? t.checkout : t.cart}</h2>
-          <button onClick={onClose} aria-label="Close">
+          <button disabled={submitting} onClick={onClose} aria-label="Close">
             <X />
           </button>
         </div>
@@ -25,6 +25,7 @@ export default function StoreDrawer({ t, lang, panel, onClose, catalog, bag, inv
           <ProductManager t={t} lang={lang} categories={categories} orders={orders} createProduct={createProduct} inventory={inventory} />
         ) : checkout ? (
           <CheckoutForm
+            connected={catalog.connected}
             t={t}
             method={method}
             setMethod={setMethod}

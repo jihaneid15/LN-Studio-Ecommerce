@@ -1,18 +1,21 @@
 import { useRef, useState } from 'react';
 import { bagQuantity, cartFitsStock, confirmOrder, stockFor } from '../utils/inventory.js';
 import { productImages } from '../utils/productMedia.js';
+import { currentCart, notifyCatalog, placeOrder, quote } from '../lib/store.js';
 
-export default function useCart(lang, t, onOpenCart, inventory) {
+export default function useCart(lang, t, onOpenCart, inventory, catalog) {
   const { state, commit, products } = inventory;
-  const { cart, orders, stock, cartRevision } = state;
+  const { orders, stock, cartRevision } = state;
+  const cart = catalog.connected ? currentCart(state.cart, products) : state.cart;
   const [checkout, setCheckout] = useState(false);
   const [method, setMethod] = useState('cod');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const submitLock = useRef(false);
   const count = cart.reduce((total, item) => total + item.qty, 0);
-  const subtotal = cart.reduce((total, item) => total + item.price * item.qty, 0);
-  const shipping = subtotal >= 2000 || !subtotal ? 0 : 80;
+  const { subtotal, shipping } = quote(cart, catalog.settings);
+  const checkoutQuote = useRef(null);
+  const version = JSON.stringify([cartRevision, shipping, cart.map(item => item.price)]);
 
   const canAdd = (product, size, color) => (
     bagQuantity(cart, product.id, size, color) < stockFor(stock, product, size, color)
@@ -73,6 +76,11 @@ export default function useCart(lang, t, onOpenCart, inventory) {
         : 'Card payments are not connected. Select cash on delivery for a demo order.');
       return;
     }
+    if (catalog.connected && (!catalog.ready || version !== checkoutQuote.current)) {
+      setCheckout(false);
+      setMessage(t.reviewCart);
+      return;
+    }
     const form = new FormData(event.currentTarget);
     const order = {
       id: Date.now(),
@@ -86,6 +94,26 @@ export default function useCart(lang, t, onOpenCart, inventory) {
     submitLock.current = true;
     setSubmitting(true);
     try {
+      if (catalog.connected) {
+        const { supabase } = await import('../lib/supabase.js');
+        const result = await placeOrder({
+          client: supabase, commit, revision: cartRevision, cart, shipping,
+          buyer: { name: order.name, phone: order.phone, address: order.address },
+        });
+        if (result.error) {
+          setMessage(t[result.error]);
+          if (['cartChanged', 'stockConflict', 'reviewCart'].includes(result.error)) {
+            setCheckout(false);
+            catalog.refresh();
+          }
+        } else {
+          setCheckout(false);
+          setMessage(t.received + ' ' + result.receipt.slice(0, 8) + (result.clearError ? ' ' + t.storageError : ''));
+          catalog.refresh();
+          notifyCatalog();
+        }
+        return;
+      }
       const error = await commit(current => confirmOrder(current, products, order, cartRevision));
       if (error) {
         setMessage(t[error]);
@@ -93,6 +121,8 @@ export default function useCart(lang, t, onOpenCart, inventory) {
         setCheckout(false);
         setMessage(t.success);
       }
+    } catch {
+      setMessage(t.checkoutUnknown);
     } finally {
       submitLock.current = false;
       setSubmitting(false);
@@ -103,6 +133,11 @@ export default function useCart(lang, t, onOpenCart, inventory) {
     setMessage('');
   };
   const startCheckout = () => {
+    if (!catalog.ready || hasStockConflict) {
+      setMessage(catalog.ready ? t.stockConflict : t.checkoutUnavailable);
+      return;
+    }
+    checkoutQuote.current = version;
     setMessage('');
     setCheckout(true);
   };

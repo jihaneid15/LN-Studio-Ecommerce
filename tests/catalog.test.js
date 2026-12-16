@@ -37,7 +37,7 @@ test('preserves ordered galleries, shared images, prices and sparse variant stoc
   assert.equal(stockFor({}, product, 'M', 'Black'), 0);
   assert.equal(stockFor({}, product, 'M', 'Blue'), 0);
   const key = variantKey('sA', 'S', 'Blue');
-  assert.equal(stockFor({ [key]: 2 }, product, 'S', 'Blue'), 2);
+  assert.equal(stockFor({ [key]: 2 }, product, 'S', 'Blue'), 4);
   assert.equal(stockFor({ [key]: 9 }, product, 'S', 'Blue'), 4);
 });
 

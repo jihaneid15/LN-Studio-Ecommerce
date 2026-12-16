@@ -1,0 +1,114 @@
+.studio {
+  --ink: #292a23;
+  --line: #dfd9cd;
+  --serif: 'Playfair Display', Georgia, serif;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: #faf8f3;
+  font-size: 14px;
+}
+.studio svg { width: 19px; height: 19px; stroke-width: 1.5; flex: none; }
+.studio :is(button, a, small, .studio-label) {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.studio button { background: none; border: 0; padding: 0; color: inherit; }
+.studio a:hover { text-decoration: underline; }
+.studio :focus-visible { outline: 2px solid #b18d63; outline-offset: 3px; }
+.studio h1, .studio h2 { font: 400 clamp(40px, 4vw, 62px)/1.12 var(--serif); letter-spacing: -.035em; }
+.studio h1 { margin: 16px 0 36px; }
+.studio-label, .studio-brand span {
+  font: 600 10px 'DM Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .21em;
+}
+.studio-label { color: #79654f; }
+.studio-brand { font: 40px var(--serif); letter-spacing: -.06em; white-space: nowrap; }
+.studio-brand i { font-size: .76em; margin: 0 .05em; }
+.studio-brand span { vertical-align: middle; margin-left: 4px; }
+.login-shell { display: grid; grid-template-columns: 48% 1fr; }
+.login-art {
+  background: linear-gradient(#17160f55, transparent 40%), url('/images/hero-ivory-1024.webp') center 30% / cover;
+  padding: 5vh 4vw;
+  color: white;
+}
+.login-panel {
+  padding: 5vh max(5vw, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 50px;
+}
+.login-panel form { width: min(100%, 390px); align-self: center; }
+.login-panel form .studio-brand, .studio .studio-toggle { display: none; }
+.login-panel label { display: block; font-size: 13px; margin: 22px 0; }
+.login-panel input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: #fffefa;
+  border: 1px solid #cec6ba;
+  border-radius: 0;
+  font-size: 16px;
+  margin-top: 9px;
+}
+.login-panel button {
+  margin-top: 10px;
+  width: 100%;
+  justify-content: space-between;
+  background: var(--ink);
+  color: white;
+  padding: 18px 22px;
+}
+.login-panel button:hover { background: #464638; }
+.login-panel button:disabled { opacity: .65; cursor: default; }
+.login-panel small { color: #71695c; align-self: center; }
+.login-panel [role=alert] { color: #92382c; line-height: 1.6; }
+.studio-shell { display: grid; grid-template-columns: clamp(230px, 21vw, 300px) minmax(0, 1fr); }
+.studio-shell aside {
+  background: var(--ink);
+  color: #f7f2e8;
+  padding: 36px 22px;
+  display: flex;
+  flex-direction: column;
+}
+.studio-shell .studio-brand { padding-left: 16px; }
+#studio-menu { display: flex; flex-direction: column; flex: 1; margin-top: 64px; }
+#studio-menu button { width: 100%; padding: 16px; gap: 16px; color: #dedad1; }
+#studio-menu button:hover { background: #ffffff0e; }
+#studio-menu button[aria-current] { background: #44443a; color: white; box-shadow: inset 2px 0 #d7b991; }
+.studio-logout { margin-top: auto; border-top: 1px solid #ffffff30 !important; }
+.studio-shell main { padding: 0 5vw 48px; width: min(100%, 1320px); margin: 0 auto; }
+.studio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 94px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6vh;
+}
+.studio-account, .studio-coming { background: #efeae1; }
+.studio-account { display: grid; grid-template-columns: 56% 44%; }
+.studio-account > div:first-child, .studio-coming { padding: clamp(28px, 4vw, 72px); }
+.studio h2 { font-size: clamp(30px, 3.5vw, 58px); margin: 36px 0; }
+.studio-account p { color: #6a6359; line-height: 1.9; overflow-wrap: anywhere; }
+.studio-account strong { font-weight: 500; color: var(--ink); }
+.studio-photo { background: url('/images/hero-burgundy-1024.webp') center 26% / cover; }
+@media (max-width: 800px) {
+  .login-shell, .studio-shell { display: block; }
+  .login-art, #studio-menu { display: none; }
+  .login-panel { min-height: 100dvh; }
+  .login-panel form .studio-brand { display: block; margin-bottom: 40px; }
+  .studio-shell aside { display: grid; grid-template-columns: 1fr auto; padding: 12px 5vw; }
+  .studio-shell .studio-brand { padding: 0; font-size: 32px; }
+  .studio .studio-toggle { display: flex; padding: 12px; }
+  #studio-menu.expanded { display: flex; grid-column: 1 / -1; margin: 16px 0 0; }
+  .studio-bar { min-height: 72px; margin-bottom: 32px; }
+}
+@media (max-width: 560px) {
+  .studio-account { grid-template-columns: minmax(0, 1fr); }
+  .studio-photo { height: 52vw; }
+  .studio-bar .studio-label { letter-spacing: .12em; }
+}

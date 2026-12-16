@@ -1,12 +1,13 @@
 import React from 'react';
 import { Minus, Plus, Trash2 } from 'lucide-react';
-import { img, money } from '../utils/productDisplay.js';
+import { money } from '../utils/productDisplay.js';
+import CatalogImage from './CatalogImage.jsx';
 import StockStatus from './StockStatus.jsx';
 
 export default function CartItem({ item, t, lang, updateQty, stock, variantQuantity }) {
   return (
     <div className="cart-item">
-      <img src={img(item.image)} alt={item.name_en} />
+      <CatalogImage path={item.image} alt={item.name_en} />
       <div>
         <h3>{lang === 'ar' ? item.name_ar : item.name_en}</h3>
         <small>{item.size} · {item.color}</small>

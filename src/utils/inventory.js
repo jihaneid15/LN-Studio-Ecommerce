@@ -22,9 +22,9 @@ export function stockFor(stock, product, size, color) {
   const key = variantKey(product.id, size, color);
   const local = stock[key] ?? legacyQuantity;
   if (!product.catalogStock) return local ?? DEFAULT_STOCK;
-  // Local demo orders can reduce availability, but cannot sell a missing or
-  // depleted remote option. Do not rewrite the saved browser inventory.
+  // Connected catalogs use the server balance, independent of old demo orders.
   const available = product.catalogStock[key] ?? 0;
+  if (product.liveStock) return available;
   return Math.min(local ?? available, available);
 }
 

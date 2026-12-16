@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import useGallery from '../hooks/useGallery.js';
-import { img } from '../utils/productDisplay.js';
+import CatalogImage from './CatalogImage.jsx';
 
 export default function ProductGallery({ images, name, t, rtl, thumbnails = false, onOpen, children }) {
   const { index, select, move, hasMultiple, gestureHandlers } = useGallery(images, rtl);
@@ -32,10 +32,10 @@ export default function ProductGallery({ images, name, t, rtl, thumbnails = fals
         {...gestureHandlers}
       >
         {image && (
-          <img
+          <CatalogImage
             key={image}
             className={`gallery-photo gallery-current${isLoaded ? ' gallery-loaded' : ''}${isLoaded && previousImage ? ' gallery-fade' : ''}`}
-            src={img(image)}
+            path={image}
             alt={name}
             loading={thumbnails || loaded.current ? 'eager' : 'lazy'}
             draggable={false}
@@ -45,7 +45,7 @@ export default function ProductGallery({ images, name, t, rtl, thumbnails = fals
           />
         )}
         {previousImage && (
-          <img className="gallery-photo gallery-outgoing" src={img(previousImage)} alt="" draggable={false} />
+          <CatalogImage className="gallery-photo gallery-outgoing" path={previousImage} alt="" draggable={false} />
         )}
         {onOpen && <button type="button" className="gallery-open" onClick={onOpen} aria-label={name} />}
         {hasMultiple && (
@@ -65,7 +65,7 @@ export default function ProductGallery({ images, name, t, rtl, thumbnails = fals
         <div className="thumbs">
           {images.map((path, position) => (
             <button key={path} type="button" aria-label={imageLabel(position)} aria-pressed={position === index} onClick={() => select(position)}>
-              <img src={img(path)} alt="" loading="lazy" />
+              <CatalogImage path={path} alt="" loading="lazy" />
             </button>
           ))}
         </div>

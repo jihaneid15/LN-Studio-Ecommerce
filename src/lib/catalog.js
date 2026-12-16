@@ -36,7 +36,7 @@ function mapProduct(row, category) {
   if (!colors.length || colors.some(color => !colorImages[color].length)) return null;
   return {
     ...product, category, sizes, colors, colorImages, image: colorImages[colors[0]][0],
-    oldPrice: old_price, legacyStockColor: legacy_stock_color, catalogStock: stock,
+    oldPrice: old_price, legacyStockColor: legacy_stock_color, catalogStock: stock, liveStock: true,
   };
 }
 

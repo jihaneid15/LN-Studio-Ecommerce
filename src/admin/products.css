@@ -1,0 +1,67 @@
+.pm { --border: 1px solid var(--line); }
+.pm :is(input, textarea, select) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  border: var(--border);
+  background: #fffefa;
+  color: var(--ink);
+  border-radius: 0;
+}
+.pm textarea { resize: vertical; }
+.pm label { display: grid; gap: 7px; font-size: 13px; min-width: 0; }
+.pm label span svg { vertical-align: middle; margin-right: 6px; }
+.pm :is(p,small) { color: #6d655a; line-height: 1.6; }
+.pm small { display: block; margin-top: 4px; }
+.pm .pm-primary, .pm .pm-outline {
+  background: var(--ink);
+  color: white;
+  padding: 14px 20px;
+  white-space: nowrap;
+  justify-content: center;
+}
+.pm .pm-outline { background: transparent; border: var(--border); color: inherit; margin-top: 14px; }
+.pm button:disabled { opacity: .4; cursor: default; }
+.pm button:hover:not(:disabled) { color: #876b42; }
+.pm .pm-primary:hover:not(:disabled) { background: #474638; color: white; }
+.pm-tools, .pm-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.pm-tools { grid-template-columns: 2fr 1fr auto; gap: 12px; }
+.pm .pm-row {
+  display: grid;
+  width: 100%;
+  text-align: start;
+  border-top: var(--border);
+  grid-template-columns: 62px minmax(0,2fr) 1fr 108px 26px;
+  gap: 18px;
+  padding: 15px 0;
+  overflow-wrap: anywhere;
+}
+.pm .pm-row:hover { background: #f5f1e9; }
+.pm img { width: 62px; height: 78px; object-fit: cover; background: #e9e4da; }
+.pm-status { justify-self: start; background: #ebe4d8; padding: 6px 10px; font-size: 12px; text-transform: capitalize; }
+.pm-status.published { background: #e2e9de; color: #405338; }
+.pm-status.archived { background: #ede3df; color: #804636; }
+.pm fieldset { padding: 0; margin: 0; min-width: 0; border: none; }
+.pm h2 { margin: 18px 0 26px; font-size: 32px; }
+.pm h3 { margin: 0; font: 26px var(--serif); }
+.pm section { padding: 28px 0; border-top: var(--border); }
+.pm-variant, .pm-image { display: grid; align-items: end; gap: 12px; margin-top: 12px; grid-template-columns: 2fr 1.2fr 1fr auto; }
+.pm-image { grid-template-columns: auto 1fr repeat(3,auto); align-items: center; }
+.pm :is(.pm-variant,.pm-image) button { min-height: 44px; padding: 5px; }
+.pm-save { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 20px; border-top: var(--border); background: #faf8f3; padding: 14px 0; }
+.pm [role=alert] { color: #913325; flex: 1 0 100%; }
+@media(max-width: 980px) {
+  .pm .pm-row { grid-template-columns: 56px minmax(0,1fr) auto; gap: 8px; }
+  .pm-row > :first-child { grid-row: span 2; }
+  .pm-row svg { display: none; }
+  .pm img { width: 50px; height: 68px; }
+  .pm-tools { grid-template-columns: 1fr auto; }
+  .pm-tools input { grid-column: 1/-1; }
+}
+@media(max-width: 650px) {
+  .pm-fields { grid-template-columns: minmax(0,1fr); }
+  .pm-variant, .pm-image { gap: 4px; }
+  .pm :is(input,select,textarea) { padding: 11px 6px; font-size: 16px; }
+  .pm .pm-primary { padding: 12px; }
+}

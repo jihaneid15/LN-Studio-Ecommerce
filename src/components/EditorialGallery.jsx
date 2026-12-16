@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import useGallery from '../hooks/useGallery.js';
 import { productColors, productImages, supportingViews } from '../utils/productMedia.js';
 import { img } from '../utils/productDisplay.js';
+import CatalogImage from './CatalogImage.jsx';
 
 // Dashboard images without a generated preview use the original file.
 const previews = import.meta.glob('../assets/card-previews/*.webp', {
@@ -13,7 +14,7 @@ function CardPhoto({ path, onFailure }) {
   const original = img(path);
   const preview = previews['../assets/card-previews/' + path.replace(/^images\//, '') + '.webp'];
   return (
-    <img src={preview || original} alt="" loading="lazy" decoding="async" draggable={false}
+    <CatalogImage path={path} preview={preview} alt="" loading="lazy" decoding="async" draggable={false}
       onLoad={({ currentTarget: photo }) => {
         photo.classList.toggle('wide-photo', photo.naturalWidth > photo.naturalHeight);
         photo.classList.add('photo-ready');

@@ -22,9 +22,10 @@ export default function Storefront() {
     ? { ...copy.ar, categoryLabels: { ...copy.ar.categoryLabels, ...catalog.categoryLabels } }
     : copy[lang];
   const inventory = useInventory(catalog.products);
-  const bag = useCart(lang, t, () => setPanel('cart'), inventory);
+  const bag = useCart(lang, t, () => setPanel('cart'), inventory, catalog);
   const { count, openCart, add, canAdd } = bag;
   const { showSaved } = catalog;
+  const selected = view && catalog.products.find(p => p.id === view.product.id);
 
   return (
     <div dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -35,7 +36,7 @@ export default function Storefront() {
         count={count}
         onCart={openCart}
         onSaved={showSaved}
-        onAdmin={() => setPanel('admin')}
+        onAdmin={() => catalog.connected ? window.location.assign('/admin') : setPanel('admin')}
       />
       <main>
         <Hero t={t} />
@@ -51,11 +52,11 @@ export default function Storefront() {
         <Story t={t} lang={lang} />
       </main>
       <Footer t={t} lang={lang} catalog={catalog} onCart={openCart} />
-      {view && (
+      {selected && (
         <ProductDetails
-          key={view.product.id}
-          view={view.product}
-          initialColor={view.color}
+          key={JSON.stringify([selected.id, selected.colors, selected.sizes])}
+          view={selected}
+          initialColor={selected.colors?.includes(view.color) ? view.color : undefined}
           lang={lang}
           t={t}
           add={add}

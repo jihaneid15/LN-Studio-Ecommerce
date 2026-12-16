@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { adminSessionOptions } from '../admin/session.js';
 
 const url = import.meta.env.VITE_SUPABASE_URL?.trim();
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
@@ -17,6 +18,24 @@ function projectOrigin(value) {
 
 const origin = projectOrigin(url);
 const configured = origin && /^sb_publishable_[A-Za-z0-9_-]+$/.test(key ?? '');
+
+// This session belongs only to the admin tab. Storefront requests stay anonymous.
+export function createAdminClient() {
+  if (!configured) return null;
+  try {
+    return createClient(origin, key, {
+      auth: adminSessionOptions(new URL(origin).hostname, window.sessionStorage, crypto.randomUUID()),
+      global: {
+        fetch: (url, options) => fetch(url, {
+          ...options,
+          signal: AbortSignal.any([options?.signal, AbortSignal.timeout(15000)].filter(Boolean)),
+        }),
+      },
+    });
+  } catch {
+    return null;
+  }
+}
 
 export const supabase = configured
   ? createClient(origin, key, {

@@ -1,5 +1,13 @@
 export default {
   en: {
+    checkoutLimited: 'Too many orders. Please wait 15 minutes before trying again.',
+    payment: 'Payment', placeOrder: 'Place order', received: 'Order received ·',
+    deliveryPrivacy: 'Your name, phone and address will be saved for order processing and delivery. Pay on delivery.',
+    checkoutUnavailable: 'Checkout is unavailable. Please try again later.',
+    reviewCart: 'Prices or delivery changed. Review your bag before ordering.',
+    invalidCheckout: 'Check your contact details and quantities. Maximum 50 lines and 100 units per variant.',
+    checkoutUnknown: 'Confirmation unavailable. Retry with the same details and unchanged bag to avoid a second order.',
+    orderConflict: 'This bag was already submitted with different details. Contact the store before ordering again.',
     loadingCatalog: 'Loading the collection…',
     catalogError: 'We couldn’t load the collection. Check your connection and try again.',
     retryCatalog: 'Try again',
@@ -63,6 +71,14 @@ export default {
     storageError: 'Changes could not be saved in this browser. Try again.',
   },
   ar: {
+    checkoutLimited: 'تم إرسال طلبات كثيرة. انتظري ١٥ دقيقة قبل المحاولة مرة أخرى.',
+    payment: 'الدفع', placeOrder: 'تأكيد الطلب', received: 'تم استلام الطلب ·',
+    deliveryPrivacy: 'سنحفظ الاسم والهاتف والعنوان لتجهيز الطلب وتوصيله. الدفع عند الاستلام.',
+    checkoutUnavailable: 'تأكيد الطلب غير متاح حاليًا. حاولي لاحقًا.',
+    reviewCart: 'تغيّرت الأسعار أو تكلفة التوصيل. راجعي السلة قبل تأكيد الطلب.',
+    invalidCheckout: 'راجعي بيانات التوصيل والكميات. الحد الأقصى ٥٠ صنفًا و١٠٠ قطعة من كل مقاس ولون.',
+    checkoutUnknown: 'تعذّر تأكيد الطلب. أعيدي المحاولة بنفس البيانات دون تغيير السلة لتجنّب تكرار الطلب.',
+    orderConflict: 'سبق إرسال هذه السلة ببيانات مختلفة. تواصلي مع المتجر قبل الطلب مرة أخرى.',
     loadingCatalog: 'جارٍ تحميل المجموعة…',
     catalogError: 'تعذّر تحميل المجموعة. تحقّقي من اتصالك بالإنترنت وحاولي مرة أخرى.',
     retryCatalog: 'إعادة المحاولة',

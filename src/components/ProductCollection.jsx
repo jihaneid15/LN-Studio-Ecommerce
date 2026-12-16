@@ -38,7 +38,7 @@ export default function ProductCollection({ t, lang, catalog, openProduct, add, 
         <div className="products">
           {filtered.map(product => (
             <ProductCard
-              key={product.id}
+              key={JSON.stringify([product.id, product.colors])}
               product={product}
               t={t}
               lang={lang}
